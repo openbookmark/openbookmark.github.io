@@ -43,13 +43,12 @@ const knownPages = ["/","/no-ext/","/no-file-access/","/no-url-param/","/privacy
     });
     document.querySelector('.homepage-link').href = localeMessages.homepageUrl;
   })();</script><script>(function(){const measurementId = "G-V0R6F2EBBW";
-const scriptUrl = "https://www.googletagmanager.com/gtag/js?id=G-V0R6F2EBBW";
 const omitQuery = true;
 const config = {};
 
   const script = document.createElement('script');
   script.async = true;
-  script.src = scriptUrl;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
   document.head.append(script);
 
   window.dataLayer = window.dataLayer || [];
