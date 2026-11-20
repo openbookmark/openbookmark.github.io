@@ -1,0 +1,1 @@
+import{n as e}from"./shared.DxKewulZ.js";import{t}from"./uninstall-analytics.rgIcT6a1.js";document.addEventListener(`DOMContentLoaded`,()=>{e(),t()});

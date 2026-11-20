@@ -1,0 +1,1 @@
+import{n as e}from"./feedback-url.BvhtOQ3b.js";import{t}from"./uninstall-analytics.rgIcT6a1.js";var n=1500,r=e(),i=!1;setTimeout(a,n),t({callback:a});function a(){i||(i=!0,location.replace(r))}

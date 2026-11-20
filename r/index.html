@@ -6,7 +6,7 @@
     <!-- This page should not use any external scripts to load faster. -->
     <!-- Do not add favicon, we add favicon dynamically from the extension for the bookmarked url -->
     <title>Bookmark redirect...</title>
-    <!-- Keep this scipt self-contained to load as fast as possible -->
+    <!-- Keep this script self-contained to load as fast as possible -->
     <script>
       const targetUrl = new URL(location.href).searchParams.get('url');
       if (!targetUrl) {
@@ -22,7 +22,7 @@
         window.addEventListener('load', () => {
           const favIconEl = document.getElementById('favicon-from-extension');
           if (!favIconEl) {
-            const noExtensionUrl = new URL('../no-ext/', location.href);
+            const noExtensionUrl = getLocalizedNoExtUrl();
             noExtensionUrl.search = location.search;
             location.replace(noExtensionUrl);
           }
@@ -35,6 +35,13 @@
 
       function isPrivilegedUrl(url) {
         return !/^https?:/i.test(url);
+      }
+
+      // Unsupported or aliased languages are resolved by the root 404 page.
+      function getLocalizedNoExtUrl() {
+        const language = navigator.language.toLowerCase();
+        const languagePrefix = language.startsWith('en') ? '' : `${language}/`;
+        return new URL(`../${languagePrefix}no-ext/`, location.href);
       }
     </script>
   </head>

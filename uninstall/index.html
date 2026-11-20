@@ -1,100 +1,46 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Uninstall is incomplete</title>
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon.png" />
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0R6F2EBBW"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-      gtag('config', 'G-V0R6F2EBBW', {
-        page_location: `${location.origin}/uninstall/`,
-        page_referrer: '',
-        send_page_view: false,
-      });
-    </script>
-    <link rel="stylesheet" href="/assets/shared.css" />
-    <link rel="stylesheet" href="./index.css" />
-    <script type="module" src="./index.js"></script>
-  </head>
-  <body>
-    <div class="page-shell">
-      <header class="page-header">
-        <div class="header-title">
-          <div class="brand-mark">
-            <img src="/assets/icon.svg" alt="" width="48" height="48" />
-          </div>
-          <div class="header-copy">
-            <div class="utility-brand-title">Open bookmarks in a new tab</div>
-            <p>Restore bookmarks</p>
-          </div>
-        </div>
-      </header>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Uninstall is incomplete</title><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="/favicon.png"><script>(function(){const measurementId = "G-V0R6F2EBBW";
+const scriptUrl = "https://www.googletagmanager.com/gtag/js?id=G-V0R6F2EBBW";
+const omitQuery = true;
+const config = {"page_referrer":"","send_page_view":false};
 
-      <main class="panel">
-        <div class="panel-body content-stack">
-          <div class="recovery-heading">
-            <div class="status-icon" aria-hidden="true">!</div>
-            <h1>Uninstall is incomplete</h1>
-          </div>
-          <p>
-            You've uninstalled the <b>Open bookmarks in a new tab</b> extension, but your bookmarks
-            haven't been restored to the original state.
-          </p>
-          <p>To restore your bookmarks and uninstall the extension correctly:</p>
-          <ol class="recovery-steps">
-            <li>
-              <a class="install-link link external-link" href="#" target="_blank"
-                ><b>Re-install</b></a
-              >
-              the extension:
-              <figure class="instruction-screenshot-frame">
-                <img id="install-screenshot" class="instruction-screenshot" alt="" />
-                <figcaption class="instruction-screenshot-placeholder"></figcaption>
-              </figure>
-            </li>
-            <li>
-              <b>Open</b> the extension's options page:
-              <figure class="instruction-screenshot-frame">
-                <img id="options-screenshot" class="instruction-screenshot" alt="" />
-                <figcaption class="instruction-screenshot-placeholder"></figcaption>
-              </figure>
-            </li>
-            <li>
-              Click <b>Uninstall extension</b>:
-              <figure class="instruction-screenshot-frame">
-                <img id="uninstall-screenshot" class="instruction-screenshot" alt="" />
-                <figcaption class="instruction-screenshot-placeholder"></figcaption>
-              </figure>
-            </li>
-            <li>Confirm by clicking <b>Yes, uninstall</b>.</li>
-          </ol>
-          <p>Watch this video for step-by-step instructions:</p>
-          <div class="media-frame video-frame">
-            <iframe
-              class="uninstall-instructions-video"
-              title="YouTube video player"
-              allow="
-                accelerometer;
-                autoplay;
-                clipboard-write;
-                encrypted-media;
-                gyroscope;
-                picture-in-picture;
-                web-share;
-              "
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
-          </div>
-        </div>
-      </main>
-    </div>
-  </body>
-</html>
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = scriptUrl;
+  document.head.append(script);
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    // gtag.js only processes Arguments objects, not arrays.
+    // eslint-disable-next-line prefer-rest-params
+    dataLayer.push(arguments);
+  }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', measurementId, {
+    ...(omitQuery && { page_location: location.origin + location.pathname }),
+    ...config,
+  });
+})();</script><script>
+  const brands = navigator.userAgentData?.brands.map((b) => b.brand);
+  const isEdge = brands ? brands.includes('Microsoft Edge') : navigator.userAgent.includes('Edg/');
+  document.documentElement.dataset.browser = isEdge ? 'edge' : 'chrome';
+</script><link rel="stylesheet" href="/_astro/base-layout.CDI1oWB0.css"><style>.instruction-screenshot-frame{margin:10px 0 0}.instruction-screenshot-frame .instruction-screenshot{margin:0}#options-screenshot{width:50%;margin:0 auto}:root[data-browser=edge] #install-screenshot{aspect-ratio:auto 1390/262}:root[data-browser=edge] #options-screenshot{aspect-ratio:auto 892/738}.instruction-screenshot-frame.is-placeholder{border:1px dashed var(--primary-border);border-radius:var(--radius);background:var(--surface-subtle);place-items:center;min-height:132px;padding:20px;display:grid}.instruction-screenshot-frame.is-placeholder .instruction-screenshot{display:none}.instruction-screenshot-placeholder{color:var(--muted);text-align:center;font-size:.9rem;display:none}.instruction-screenshot-frame.is-placeholder .instruction-screenshot-placeholder{display:block}
+</style></head><body><div class="page-shell"><header class="page-header"><div class="header-title"><span class="brand-mark"><img src="/assets/icon.svg" alt="" width="48" height="48"></span><div class="header-copy"><div class="utility-brand-title">Open Bookmarks in a New Tab</div><p>Restore bookmarks</p></div></div><details class="locale-switcher" data-astro-cid-duqppd53><summary aria-label="Language: English" data-astro-cid-duqppd53><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-duqppd53><circle cx="12" cy="12" r="10" data-astro-cid-duqppd53></circle><path d="M2 12h20" data-astro-cid-duqppd53></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" data-astro-cid-duqppd53></path></svg><span class="locale-code" data-astro-cid-duqppd53>EN</span></summary><ul data-astro-cid-duqppd53><li data-astro-cid-duqppd53><a href="/uninstall/" hreflang="en" lang="en" aria-current="page" data-astro-cid-duqppd53>English</a></li><li data-astro-cid-duqppd53><a href="/ja/uninstall/" hreflang="ja" lang="ja" data-astro-cid-duqppd53>日本語</a></li><li data-astro-cid-duqppd53><a href="/zh-hans/uninstall/" hreflang="zh-Hans" lang="zh-Hans" data-astro-cid-duqppd53>简体中文</a></li></ul></details><script type="module">var e=document.querySelectorAll(`.locale-switcher`);e.forEach(e=>{e.querySelectorAll(`a`).forEach(e=>{e.search=location.search,e.hash=location.hash})}),document.addEventListener(`click`,t=>{e.forEach(e=>{e.contains(t.target)||(e.open=!1)})}),document.addEventListener(`keydown`,t=>{t.key===`Escape`&&e.forEach(e=>{e.open&&(e.open=!1,e.querySelector(`summary`)?.focus())})});</script></header><main class="panel"><div class="panel-body content-stack"><div class="recovery-heading"><div class="status-icon" aria-hidden="true">!</div><h1>Uninstall is incomplete</h1></div><p>You've uninstalled the <b>Open bookmarks in a new tab</b> extension, but your bookmarks haven't been restored to the original state.</p><p>To restore your bookmarks and uninstall the extension correctly:</p><ol class="recovery-steps"><li><a id="install-link" class="link external-link" href="https://chromewebstore.google.com/detail/mcecogccjlcplcccpnejnldpijppkfil" target="_blank"><b>Re-install</b></a> the extension:<figure class="instruction-screenshot-frame"><img id="install-screenshot" class="instruction-screenshot" data-file="install.png" data-browser-specific width="1654" height="258" alt="Extension store showing the button to install the extension"><figcaption class="instruction-screenshot-placeholder"></figcaption></figure></li><li><b>Open</b> the extension's options page:<figure class="instruction-screenshot-frame"><img id="options-screenshot" class="instruction-screenshot" data-file="options.png" data-browser-specific width="920" height="648" alt="How to open the extension options page"><figcaption class="instruction-screenshot-placeholder"></figcaption></figure></li><li>Click <b>Uninstall extension</b>:<figure class="instruction-screenshot-frame"><img id="uninstall-screenshot" class="instruction-screenshot" data-file="uninstall-button.png" width="1338" height="256" alt="Extension options page showing the Uninstall extension button"><figcaption class="instruction-screenshot-placeholder"></figcaption></figure></li><li>Confirm by clicking <b>Yes, uninstall</b>.</li></ol><!-- Fills browser-specific values right after they're parsed, so the page doesn't shift. --><script>(function(){const edgeStoreUrl = "https://microsoftedge.microsoft.com/addons/detail/bafanlmplgllnpdbemmppkbggiooifep";
+const placeholderText = "Screenshot placeholder: {file}";
+
+      const browser = document.documentElement.dataset.browser;
+      if (browser === 'edge') document.querySelector('#install-link').href = edgeStoreUrl;
+      for (const screenshot of document.querySelectorAll('.instruction-screenshot')) {
+        const { file, browserSpecific } = screenshot.dataset;
+        const fileName = browserSpecific === undefined ? file : `${browser}-${file}`;
+        const frame = screenshot.closest('.instruction-screenshot-frame');
+        screenshot.addEventListener('error', () => {
+          frame.querySelector('figcaption').textContent = placeholderText.replace(
+            '{file}',
+            fileName
+          );
+          frame.classList.add('is-placeholder');
+        });
+        screenshot.src = `/uninstall/img/${fileName}`;
+      }
+    })();</script><p>Watch this video for step-by-step instructions:</p><div class="media-frame video-frame"><iframe class="uninstall-instructions-video" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></main></div></body></html><script type="module" src="/_astro/uninstall.astro_astro_type_script_index_0_lang.BBlNE3RB.js"></script>
