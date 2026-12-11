@@ -1,1 +1,0 @@
-import{t as e}from"./feedback-url.BvhtOQ3b.js";document.addEventListener(`DOMContentLoaded`,()=>{document.querySelector(`#feedback-link`).href=e(),document.querySelector(`#reinstall-extension`).addEventListener(`click`,()=>gtag(`event`,`reinstall_extension_click`)),document.querySelector(`#target-link`).addEventListener(`click`,()=>gtag(`event`,`target_url_click`))});

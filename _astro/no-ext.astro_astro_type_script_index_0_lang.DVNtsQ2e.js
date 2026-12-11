@@ -1,0 +1,1 @@
+import{t as e}from"./feedback-url.BvhtOQ3b.js";document.addEventListener(`DOMContentLoaded`,()=>{document.querySelector(`#feedback-link`).href=e()});

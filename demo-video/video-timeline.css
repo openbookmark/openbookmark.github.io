@@ -1,0 +1,51 @@
+.timeline:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.timeline {
+  --timeline-accent: #8ed0ff;
+  --track: linear-gradient(
+    to right,
+    var(--timeline-accent) var(--played, 0%),
+    var(--timeline-remaining, rgb(255 255 255 / 42%)) var(--played, 0%)
+  );
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.timeline::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--track);
+}
+
+.timeline::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--track);
+}
+
+.timeline::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--timeline-accent);
+}
+
+.timeline::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--timeline-accent);
+}

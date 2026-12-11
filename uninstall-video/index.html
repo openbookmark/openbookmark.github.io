@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Bookmarks New Tab Uninstall Demo</title>
+    <script>
+      // Lets CSS lay out browser-specific content before the first paint.
+      const brands = navigator.userAgentData?.brands.map((b) => b.brand);
+      const isEdge = brands
+        ? brands.includes('Microsoft Edge')
+        : navigator.userAgent.includes('Edg/');
+      document.documentElement.dataset.browser = isEdge ? 'edge' : 'chrome';
+    </script>
+    <link rel="stylesheet" href="options.css" />
+    <link rel="stylesheet" href="video-timeline.css" />
+    <link rel="stylesheet" href="uninstall-video.css" />
+    <script type="application/json" id="uninstall-video-locales">{"defaultLocale":"en","locales":{"en":{"languageTag":"en","title":"How to uninstall the extension from its options page","extensionName":"Open bookmarks in a new tab","play":"Play demo","pause":"Pause demo","replay":"Replay demo","progress":"Playback progress","newTab":"New Tab","extensions":"Extensions","settings":"Settings","uninstall":"Uninstall","uninstallDescription":"Use this button to automatically restore all bookmark URLs to their original state and remove the extension.","uninstallButton":"Uninstall extension","confirmTitle":"Uninstall extension?","confirmDescription":"Are you sure you want to uninstall the extension? Your bookmarks will be restored to their original URLs first.","cancel":"No","confirm":"Yes, uninstall","completeTitle":"Uninstall complete!","bookmarksRestored":"Your bookmarks are restored."},"ja":{"languageTag":"ja","title":"オプションページから拡張機能をアンインストールする方法","extensionName":"ブックマークを新しいタブで開く","play":"デモを再生","pause":"デモを一時停止","replay":"デモをもう一度再生","progress":"再生の進行状況","newTab":"新しいタブ","extensions":"拡張機能","settings":"設定","uninstall":"アンインストール","uninstallDescription":"このボタンを使用すると、すべてのブックマーク URL を元の状態に自動的に戻してから、拡張機能を削除します。","uninstallButton":"拡張機能をアンインストール","confirmTitle":"拡張機能をアンインストールしますか？","confirmDescription":"拡張機能をアンインストールしてもよろしいですか？最初にブックマークを元の URL に戻します。","cancel":"いいえ","confirm":"はい、アンインストールします","completeTitle":"アンインストールが完了しました！","bookmarksRestored":"ブックマークが復元されました。"},"zh-hans":{"languageTag":"zh-Hans","title":"如何通过选项页卸载扩展程序","extensionName":"在新标签页中打开书签","play":"播放演示","pause":"暂停演示","replay":"重新播放演示","progress":"播放进度","newTab":"新标签页","extensions":"扩展程序","settings":"设置","uninstall":"卸载","uninstallDescription":"使用此按钮可自动将所有书签网址恢复为原始状态，然后移除扩展程序。","uninstallButton":"卸载扩展程序","confirmTitle":"要卸载扩展程序吗？","confirmDescription":"确定要卸载扩展程序吗？我们会先将您的书签恢复为原始网址。","cancel":"否","confirm":"是，卸载","completeTitle":"卸载完成！","bookmarksRestored":"你的书签已恢复。"}}}</script>
+    <script type="module" src="uninstall-video.js"></script>
+  </head>
+  <body class="demo">
+    <div class="browser" aria-hidden="true" inert>
+      <div class="tabs">
+        <span class="tab-search">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="m6 9 6 6 6-6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <div class="tab active">
+          <span data-scenes="new-tab extensions complete" data-i18n="newTab"></span>
+          <img
+            src="/assets/icon.svg"
+            alt=""
+            width="16"
+            height="16"
+            data-scenes="settings confirm"
+            hidden
+          />
+          <span data-scenes="settings confirm" hidden data-i18n="settings"></span>
+          <b>×</b>
+        </div>
+        <span class="plus">+</span>
+      </div>
+      <div class="toolbar">
+        <svg class="toolbar-icon" viewBox="0 0 24 24">
+          <path d="M20 12H4m8-8-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.4" />
+        </svg>
+        <svg class="toolbar-icon disabled" viewBox="0 0 24 24">
+          <path d="M4 12h16m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.4" />
+        </svg>
+        <svg class="toolbar-icon reload-icon" viewBox="0 0 24 24">
+          <path
+            d="M20 10a8 8 0 1 0 .1 4M14 10h6V4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+          />
+        </svg>
+        <div class="address">
+          ☷
+          <span data-scenes="settings confirm" hidden>
+            chrome-extension://…/options/index.html
+          </span>
+          <span class="bookmark-star">☆</span>
+        </div>
+        <svg
+          class="toolbar-icon extensions-icon"
+          viewBox="0 0 24 24"
+          data-target="extensions"
+          data-i18n-label="extensions"
+        >
+          <path
+            d="M9 5V4a2 2 0 0 1 4 0v1h5a1 1 0 0 1 1 1v5h1a2 2 0 0 1 0 4h-1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5h1a2 2 0 0 0 0-4H3V6a1 1 0 0 1 1-1z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>⋮</span>
+      </div>
+
+      <div class="browser-content">
+        <div class="extensions-menu" data-scenes="extensions settings" hidden>
+          <div class="menu-heading">
+            <span class="placeholder-name"></span>
+            <span>×</span>
+          </div>
+          <div class="menu-access">
+            <span class="placeholder-name"></span>
+            <span class="placeholder-name"></span>
+            <span class="placeholder-name"></span>
+          </div>
+          <div class="extension-row extension-placeholder">
+            <span class="placeholder-icon"></span>
+            <span class="placeholder-name"></span>
+            <span class="pin-icon"></span>
+            <span class="extension-actions">⋮</span>
+          </div>
+          <div class="extension-row">
+            <img src="/assets/icon.svg" alt="" width="20" height="20" />
+            <span
+              class="extension-name"
+              data-target="extension-name"
+              data-i18n-label="extensionName"
+              data-i18n="extensionName"
+            ></span>
+            <span class="pin-icon"></span>
+            <span class="extension-actions">⋮</span>
+          </div>
+          <div class="extension-row extension-placeholder">
+            <span class="placeholder-icon"></span>
+            <span class="placeholder-name"></span>
+            <span class="pin-icon"></span>
+            <span class="extension-actions">⋮</span>
+          </div>
+          <div class="manage-extensions">
+            <span>⚙</span>
+            <span class="placeholder-name"></span>
+          </div>
+        </div>
+
+        <div class="settings" data-scenes="settings confirm complete" hidden>
+          <div class="page-shell">
+            <header class="page-header">
+              <div class="header-title">
+                <div class="brand-mark">
+                  <img src="/assets/icon.svg" alt="" width="48" height="48" />
+                </div>
+                <div class="header-copy">
+                  <h1 data-i18n="extensionName"></h1>
+                  <p data-i18n="settings"></p>
+                </div>
+              </div>
+            </header>
+            <div class="settings-panel">
+              <section class="settings-section danger-section">
+                <div class="section-copy">
+                  <h2 data-i18n="uninstall"></h2>
+                  <p data-i18n="uninstallDescription"></p>
+                </div>
+                <div class="section-control">
+                  <button
+                    class="danger-btn section-action-btn"
+                    type="button"
+                    data-target="uninstall"
+                    data-i18n-label="uninstallButton"
+                    data-i18n="uninstallButton"
+                  ></button>
+                </div>
+              </section>
+            </div>
+          </div>
+          <div class="modal-overlay" data-scenes="confirm complete" hidden>
+            <div class="modal">
+              <p class="modal-title" data-i18n="confirmTitle"></p>
+              <p class="modal-description" data-i18n="confirmDescription"></p>
+              <div class="modal-actions">
+                <button class="close-btn" type="button" data-i18n="cancel"></button>
+                <button
+                  class="danger-btn"
+                  type="button"
+                  data-target="confirm"
+                  data-i18n-label="confirm"
+                  data-i18n="confirm"
+                ></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="complete" data-scenes="complete" hidden>
+          <h2 data-i18n="completeTitle"></h2>
+          <h2 class="bookmarks-restored" data-i18n="bookmarksRestored"></h2>
+        </div>
+      </div>
+
+      <div class="click-pulse" hidden></div>
+      <span class="cursor" hidden>
+        <svg viewBox="0 0 22 29" width="22" height="29">
+          <path
+            d="M8 14V3a2 2 0 0 1 4 0v8a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v6c0 4-2 6-3 9H8c-1-3-5-7-6-10-1-3 1-4 3-2l3 3z"
+            fill="white"
+            stroke="#202124"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
+    </div>
+
+    <button class="html-demo-toggle" type="button" data-state="play">
+      <span class="html-demo-play-badge" aria-hidden="true">
+        <svg class="html-demo-play-icon" viewBox="0 0 24 24">
+          <path d="m8 5 12 7-12 7Z" fill="currentColor" />
+        </svg>
+        <svg class="html-demo-replay-icon" viewBox="0 0 24 24">
+          <path
+            d="M4 11a8 8 0 1 1 2 6m-2-12v6h6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
+    </button>
+    <input class="timeline" type="range" min="0" max="100" step="any" value="0" />
+    <span class="status" aria-live="polite"></span>
+  </body>
+</html>

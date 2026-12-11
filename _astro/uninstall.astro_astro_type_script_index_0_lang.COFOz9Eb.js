@@ -1,0 +1,1 @@
+import{t as e}from"./uninstall-analytics.rgIcT6a1.js";document.addEventListener(`DOMContentLoaded`,()=>{e()});

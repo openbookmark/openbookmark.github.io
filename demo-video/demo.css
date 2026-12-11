@@ -1,0 +1,974 @@
+:root {
+  --primary: #256fa4;
+  --ink: #162a40;
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+}
+
+.viewport {
+  --caption-center: 41%;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+body[data-youtube] {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  background: #dce5ef;
+}
+
+[data-youtube] .viewport {
+  width: min(90vw, 160vh);
+  overflow: visible;
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 1px rgb(22 42 64 / 12%),
+    0 14px 36px rgb(22 42 64 / 18%);
+}
+
+/* The viewport no longer clips, so the browser rounds itself (compensating for scale and zoom). */
+[data-youtube] .browser {
+  border-radius: calc(18px / var(--scene-scale, 1) / 1.15);
+}
+
+[data-youtube] .wipe {
+  inset: calc(-1 * var(--bleed-top)) calc(-1 * var(--bleed-right)) calc(-1 * var(--bleed-bottom))
+    calc(-1 * var(--bleed-left));
+}
+
+.scene {
+  position: absolute;
+  width: 1120px;
+  height: 630px;
+  transform: scale(var(--scene-scale, 1));
+  transform-origin: top left;
+  user-select: none;
+  pointer-events: none;
+}
+
+.browser {
+  zoom: 1.15;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  color: #24292f;
+  font:
+    15px 'Segoe UI',
+    Arial,
+    sans-serif;
+}
+
+.tabs {
+  display: flex;
+  flex: 0 0 45px;
+  align-items: end;
+  padding: 0 0 0 9px;
+  background: #dce7f3;
+}
+
+.tab-search,
+.new-tab {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 29px;
+  height: 28px;
+  color: #33475e;
+  font-size: 19px;
+}
+
+.tab-search {
+  margin-right: 10px;
+  padding-bottom: 5px;
+  border-radius: 7px;
+  background: #cad9eb;
+}
+
+.new-tab {
+  margin-left: 9px;
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 177px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 9px 9px 0 0;
+  color: #334155;
+  font-size: 15px;
+}
+
+.tab.active {
+  background: #fff;
+  color: #1b2531;
+}
+
+.tab.active::before,
+.tab.active::after {
+  position: absolute;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  content: '';
+}
+
+.tab.active::before {
+  right: 100%;
+  border-bottom-right-radius: 8px;
+  box-shadow: 3px 3px 0 3px #fff;
+  clip-path: inset(0 0 0 0);
+}
+
+.tab.active::after {
+  left: 100%;
+  border-bottom-left-radius: 8px;
+  box-shadow: -3px 3px 0 3px #fff;
+  clip-path: inset(0 0 0 0);
+}
+
+.tab.divider::after {
+  position: absolute;
+  right: 0;
+  bottom: 9px;
+  width: 1px;
+  height: 18px;
+  background: #a7b6c8;
+  content: '';
+}
+
+.tab-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tab-label:empty {
+  width: 78px;
+  height: 9px;
+  border-radius: 4px;
+  background: #8ca2b7;
+}
+
+.tab-close {
+  margin-left: auto;
+  font-size: 16px;
+  color: #475569;
+}
+
+.window-buttons {
+  display: flex;
+  align-self: stretch;
+  margin-left: auto;
+}
+
+.window-buttons span {
+  display: grid;
+  width: 45px;
+  place-items: center;
+  font-size: 17px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex: 0 0 45px;
+  padding: 0 14px;
+  background: #fff;
+  color: #435163;
+}
+
+.toolbar svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.toolbar .muted {
+  color: #a4acb5;
+}
+
+.address {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 18px;
+  background: #eff3f8;
+  color: #333e4b;
+}
+
+.address-star {
+  margin-left: auto;
+  font-size: 15px;
+}
+
+.installed-extension img {
+  display: block;
+}
+
+.menu-dots {
+  font-size: 22px;
+}
+
+.bookmarks {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 0 0 38px;
+  padding: 0 10px;
+  border-bottom: 1px solid #e4e9ef;
+  background: #fff;
+}
+
+.bookmark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  font-weight: 500;
+}
+
+.favicon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  font-weight: 700;
+  line-height: 1;
+  background: var(--site-icon) center / contain no-repeat;
+}
+
+.page-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.page-brand .favicon {
+  width: 26px;
+  height: 26px;
+}
+
+.page-area,
+.webpage {
+  flex: 1;
+  min-height: 0;
+}
+
+.page-area {
+  --placeholder-text: #d7e1eb;
+  --placeholder-media: #e2ebf3;
+  display: flex;
+  overflow: hidden;
+}
+
+.chat {
+  display: flex;
+  background: #fbfcfe;
+}
+
+.chat-sidebar {
+  width: 184px;
+  flex: none;
+  padding: 22px 15px;
+  border-right: 1px solid #e4edf4;
+  background: #f0f6fa;
+}
+
+.chat-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 112px;
+}
+
+.chat-logo {
+  flex: none;
+  border-radius: 6px;
+}
+
+.new-chat {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 21px;
+  padding: 9px 10px;
+  border: 1px solid #d9e7f0;
+  border-radius: 7px;
+  background: #f9fcff;
+  color: #355369;
+  font-size: 14px;
+}
+
+.chat-sessions {
+  display: grid;
+  gap: 20px;
+  margin-top: 21px;
+  padding: 9px 10px;
+  border-top: 1px solid #dce7ef;
+}
+
+.chat-main {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 0 26px;
+}
+
+.chat-conversation {
+  display: grid;
+  gap: 18px;
+  width: min(100%, 520px);
+}
+
+.chat-bubble {
+  height: 33px;
+  border-radius: 14px;
+  background: #edf2f7;
+}
+
+.chat-bubble-user {
+  justify-self: end;
+  width: 52%;
+  background: #e6eef5;
+}
+
+.chat-bubble-reply {
+  width: 70%;
+  height: 50px;
+}
+
+.chat-bubble-short {
+  width: 35%;
+}
+
+.google {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 24px;
+}
+
+.google-wordmark {
+  color: #929eaa;
+  font-size: 58px;
+  font-weight: 650;
+}
+
+.google .placeholder-search {
+  width: min(440px, 70%);
+  height: 40px;
+  border-radius: 22px;
+}
+
+.composer {
+  align-self: end;
+  width: min(100%, 620px);
+  margin-bottom: 56px;
+  padding: 17px 18px 12px;
+  border: 1px solid #91b6d1;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow:
+    0 0 0 3px #e6f0f8,
+    0 6px 20px #25425b12;
+}
+
+.composer-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.attach,
+.send {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+.attach {
+  border: 1px solid #dce7ef;
+  color: #415a70;
+}
+
+.send {
+  background: #214766;
+  color: #fff;
+}
+
+.placeholder-line {
+  display: block;
+  width: var(--line-width, 100%);
+  height: 9px;
+  border-radius: 5px;
+  background: var(--placeholder-text);
+}
+
+.placeholder-heading {
+  height: 16px;
+}
+
+.placeholder-image {
+  display: block;
+  border-radius: 5px;
+  background: var(--placeholder-media);
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 13px 36px;
+  border-bottom: 1px solid #e6edf3;
+  background: #f8fafc;
+}
+
+.placeholder-search {
+  width: var(--search-width);
+  max-width: 70%;
+  height: 29px;
+  border: 1px solid var(--placeholder-text);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.wiki-article {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 32px;
+  margin: 24px 49px;
+}
+
+.wiki-copy {
+  display: grid;
+  align-content: start;
+  gap: 19px;
+  padding-top: 6px;
+}
+
+.wiki-section {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e2eaf2;
+}
+
+.placeholder-text {
+  display: grid;
+  gap: 11px;
+}
+
+.wiki figure {
+  align-self: start;
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 7px 7px 11px;
+  border: 1px solid #e2eaf2;
+  border-radius: 7px;
+  background: #f8fafc;
+}
+
+.wiki .placeholder-image {
+  height: 196px;
+}
+
+.shop-results {
+  padding: 22px 36px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 17px;
+}
+
+.product-card {
+  display: grid;
+  gap: 9px;
+  padding: 13px;
+  border: 1px solid #e2eaf2;
+  border-radius: 7px;
+  background: #f8fafc;
+}
+
+.product-card .placeholder-image {
+  height: 138px;
+  margin-bottom: 4px;
+}
+
+.cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 29px;
+  opacity: 0;
+  filter: drop-shadow(0 2px 2px #1220324d);
+}
+
+.ripple {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 48px;
+  border: 3px solid #ffc72f;
+  border-radius: 50%;
+  background: #ffda484d;
+  box-shadow:
+    0 0 0 1px #80500066,
+    0 0 12px #ffcf4266;
+}
+
+.caption-arrow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.caption-arrow-line {
+  stroke-dasharray: 1;
+}
+
+.caption {
+  position: absolute;
+  top: var(--caption-center);
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 104px);
+  transform: translate(-50%, -50%);
+  clip-path: inset(0 var(--unrevealed, 100%) 0 0 round 10px);
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 3px 10px color-mix(in oklab, var(--primary) 18%, transparent);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.interlude {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 44px;
+  overflow: hidden;
+  color: #fff;
+  font-size: 64px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  text-align: center;
+}
+
+.wipe::before,
+.wipe::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.1%;
+  background: var(--primary);
+  content: '';
+}
+
+.wipe::before {
+  left: 0;
+  transform: translateX(calc(-1 * var(--wipe-offset, 100%)));
+  box-shadow: inset -2px 0 rgb(186 223 249 / var(--wipe-edge, 0));
+}
+
+.wipe::after {
+  right: 0;
+  transform: translateX(var(--wipe-offset, 100%));
+  box-shadow: inset 2px 0 rgb(186 223 249 / var(--wipe-edge, 0));
+}
+
+.wipe > * {
+  position: relative;
+  z-index: 1;
+}
+
+.scene:has(.wipe[data-covered]:not([hidden])) :is(.browser, .cursor, .ripple) {
+  visibility: hidden;
+}
+
+.opening-card {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  text-align: center;
+  --wipe-offset: 0%;
+}
+
+.opening-brand {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  max-width: 640px;
+  font-size: 68px;
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.opening-brand img {
+  padding: 14px;
+  border-radius: 22px;
+  background: #fff;
+}
+
+/* Slides from below the play badge to the center as the start cover fades out. */
+body:not([data-youtube]) .opening-brand {
+  position: absolute;
+  top: calc(
+    (var(--caption-center) + 68px) * var(--cover-opacity, 0) + 50% * (1 - var(--cover-opacity, 0))
+  );
+  translate: 0 calc(-50% * (1 - var(--cover-opacity, 0)));
+  align-self: start;
+}
+
+.overlay-button,
+.sound-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.overlay-button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.overlay-badge {
+  position: absolute;
+  top: var(--caption-center);
+  left: 50%;
+  display: grid;
+  translate: -50% -50%;
+  place-items: center;
+  width: clamp(44px, 8vw, 82px);
+  aspect-ratio: 1;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 5px 16px #0f37504d;
+}
+
+.overlay-badge svg {
+  filter: drop-shadow(0 1px 3px #102f4bb3);
+}
+
+/* Keeps the YouTube cover identical to the first video frame by moving the badge below the title. */
+[data-youtube] .overlay-button[data-action='play'] .overlay-badge {
+  top: 85%;
+}
+
+.overlay-button[data-action='pause'] .overlay-badge {
+  opacity: var(--cover-opacity, 0);
+}
+
+.overlay-button[data-action='replay'] {
+  inset: calc(var(--replay-top) + 20px) auto auto 50%;
+  width: clamp(44px, 8vw, 64px);
+  height: auto;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+}
+
+.overlay-button[data-action='replay'] .overlay-badge {
+  position: static;
+  width: 100%;
+  translate: none;
+}
+
+.overlay-button:focus-visible {
+  outline-offset: -3px;
+}
+
+.controls {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px 8px;
+  color: #fff;
+  background: linear-gradient(transparent, rgb(9 20 34 / 85%));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.viewport[data-show-controls] .controls,
+.controls:has(:focus-visible) {
+  opacity: 1;
+}
+
+.viewport[data-show-controls] .controls > *,
+.controls:has(:focus-visible) > * {
+  pointer-events: auto;
+}
+
+.sound-button {
+  width: 36px;
+  height: 36px;
+  color: inherit;
+  background: rgb(12 27 44 / 64%);
+}
+
+.sound-button:hover {
+  background: rgb(12 27 44 / 90%);
+}
+
+.sound-button svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sound-button:not([data-muted]) .sound-cross,
+.sound-button[data-muted] .sound-waves {
+  display: none;
+}
+
+.overlay-button svg {
+  display: none;
+  width: 52%;
+  fill: currentColor;
+}
+
+button[data-action='play'] .play-icon,
+button[data-action='replay'] .replay-icon {
+  display: block;
+}
+
+button .replay-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button:hover {
+  filter: brightness(0.92);
+}
+
+.overlay-button:hover,
+.overlay-button:focus-visible {
+  filter: none;
+}
+
+.overlay-button:hover .overlay-badge,
+.overlay-button:focus-visible .overlay-badge {
+  scale: 1.12;
+}
+
+button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .overlay-badge {
+    transition: scale 160ms ease;
+  }
+
+  .overlay-button[data-action='replay'] {
+    animation: replay-fade-in 180ms ease-out;
+  }
+}
+
+@keyframes replay-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .controls {
+    transition: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .viewport {
+    aspect-ratio: 4 / 3;
+  }
+
+  .scene {
+    width: 780px;
+    height: 585px;
+  }
+
+  .browser {
+    zoom: 1.1;
+  }
+
+  .tab {
+    width: 130px;
+    font-size: 17px;
+  }
+
+  .window-buttons span {
+    width: 35px;
+  }
+
+  .bookmark {
+    font-size: 18px;
+  }
+
+  .chat-sidebar {
+    width: 137px;
+  }
+
+  .chat-main {
+    padding-inline: 23px;
+  }
+
+  .composer {
+    margin-bottom: 42px;
+  }
+
+  .wiki-article {
+    grid-template-columns: 1fr 240px;
+    gap: 20px;
+    margin: 21px 28px;
+  }
+
+  .wiki .placeholder-image {
+    height: 173px;
+  }
+
+  .caption {
+    max-width: calc(100% - 64px);
+    font-size: 42px;
+  }
+}
+
+.page-area {
+  position: relative;
+}
+
+.webpage[data-fading] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: #fff;
+}
+
+.scene[data-outro] .caption {
+  visibility: hidden;
+}
+
+.closing-card {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 48px;
+  color: #fff;
+  text-align: center;
+}
+
+.closing-copy {
+  transform: translateY(-48px);
+}
+
+.closing-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: 52px;
+  font-weight: 700;
+  opacity: var(--title, 0);
+  transform: translateY(calc(10px * (1 - var(--title, 0))));
+}
+
+.closing-brand img {
+  padding: 8px;
+  border-radius: 12px;
+  background: white;
+}
+
+.closing-message {
+  margin-top: 21px;
+  font-size: 34px;
+  font-weight: 600;
+  opacity: var(--message, 0);
+}
+
+.tab.active {
+  opacity: var(--tab-enter, 1);
+  transform: translateX(calc(-28px * (1 - var(--tab-enter, 1))));
+}
+
+.page-area {
+  opacity: var(--page-enter, 1);
+}

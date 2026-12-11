@@ -1,0 +1,698 @@
+/* Browser chrome is modeled on the Group Your Tabs HTML demo. The Settings view uses options.css,
+   a copy of the extension stylesheet, with spacing adjustments for the embedded viewport. */
+html {
+  scrollbar-gutter: auto;
+}
+
+.demo {
+  --frame-inset: 12px;
+  --frame-radius: 12px;
+
+  position: relative;
+  height: 100dvh;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.browser,
+.html-demo-toggle {
+  position: absolute;
+  inset: var(--frame-inset);
+}
+
+.browser {
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 41px 42px minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid #bac3cf;
+  border-radius: var(--frame-radius);
+  background: white;
+  box-shadow: 0 2px 8px #28477328;
+  color: #202124;
+}
+
+.tabs,
+.toolbar,
+.extensions-menu {
+  font:
+    13px Arial,
+    sans-serif;
+}
+
+.tabs {
+  display: flex;
+  align-items: end;
+  gap: 4px;
+  padding: 7px 9px 0;
+  background: #dce7f3;
+}
+
+.tab-search {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: center;
+  width: 28px;
+  height: 28px;
+  margin: 0 6px 0 2px;
+  translate: 0 -3px;
+  border-radius: 8px;
+  background: #eef3fb;
+  box-shadow: 0 1px 2px #33475e1f;
+  color: #1f3050;
+}
+
+.tab-search svg {
+  width: 16px;
+  height: 16px;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  position: relative;
+  width: 133px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px 10px 0 0;
+}
+
+.tab.active {
+  background: white;
+}
+
+.tab.active::before,
+.tab.active::after {
+  position: absolute;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  content: '';
+  clip-path: inset(0);
+}
+
+.tab.active::before {
+  right: 100%;
+  border-bottom-right-radius: 8px;
+  box-shadow: 3px 3px 0 3px white;
+}
+
+.tab.active::after {
+  left: 100%;
+  border-bottom-left-radius: 8px;
+  box-shadow: -3px 3px 0 3px white;
+}
+
+.tab img {
+  flex-shrink: 0;
+}
+
+.tab span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.tab b {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.plus {
+  padding: 5px 10px;
+  font-size: 20px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 0 14px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 18px;
+}
+
+.toolbar-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  color: #474747;
+}
+
+.toolbar-icon.disabled {
+  color: #aaa;
+}
+
+.address {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 29px;
+  padding: 0 12px;
+  border-radius: 20px;
+  background: #f1f3f4;
+  font-size: 12px;
+}
+
+.address span:first-child {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.address .bookmark-star {
+  flex: none;
+  margin-inline-start: auto;
+  font-size: 16px;
+}
+
+.extension-actions {
+  display: grid;
+  flex: none;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border-radius: 6px;
+}
+
+.browser-content {
+  position: relative;
+}
+
+.extensions-menu {
+  position: absolute;
+  top: 1px;
+  right: 58px;
+  z-index: 1;
+  width: 368px;
+  padding-top: 10px;
+  border: 1px solid #c5c7c9;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 13px #20212433;
+  color: #202124;
+}
+
+.menu-heading,
+.manage-extensions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+}
+
+.menu-heading {
+  justify-content: space-between;
+}
+
+.menu-heading .placeholder-name {
+  width: 38%;
+  height: 11px;
+}
+
+.menu-heading span:last-child {
+  color: #474747;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.menu-access {
+  display: grid;
+  gap: 6px;
+  padding: 10px 14px 26px;
+}
+
+.menu-access .placeholder-name:nth-child(2) {
+  width: 92%;
+}
+
+.menu-access .placeholder-name:last-child {
+  width: 72%;
+}
+
+.extension-row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 18px 30px;
+  align-items: center;
+  gap: 8px;
+  min-height: 29px;
+  padding: 0 12px 0 14px;
+}
+
+.extension-name {
+  justify-self: start;
+  padding: 4px;
+  margin-inline: -4px;
+  overflow-wrap: anywhere;
+  border-radius: 6px;
+  line-height: 1.25;
+}
+
+.extension-actions {
+  justify-self: center;
+  color: #444746;
+  font-size: 21px;
+}
+
+.extension-placeholder {
+  color: #a5a8ab;
+}
+
+.placeholder-icon,
+.placeholder-name {
+  background: #e2e4e7;
+}
+
+.placeholder-icon {
+  width: 15px;
+  height: 15px;
+  margin-left: 2px;
+  border-radius: 4px;
+}
+
+.placeholder-name {
+  width: 58%;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.extension-placeholder:nth-of-type(even) .placeholder-name {
+  width: 76%;
+}
+
+.pin-icon {
+  width: 14px;
+  height: 17px;
+  background: currentColor;
+  clip-path: polygon(
+    20% 0,
+    80% 0,
+    80% 13%,
+    68% 13%,
+    68% 48%,
+    86% 62%,
+    86% 74%,
+    56% 74%,
+    56% 100%,
+    44% 100%,
+    44% 74%,
+    14% 74%,
+    14% 62%,
+    32% 48%,
+    32% 13%,
+    20% 13%
+  );
+}
+
+.manage-extensions {
+  min-height: 34px;
+  margin-top: 3px;
+  border-top: 1px solid #e4e6e8;
+}
+
+.manage-extensions span {
+  font-size: 17px;
+}
+
+.extensions-icon {
+  border-radius: 50%;
+}
+
+.extensions-icon.pointed,
+.browser[data-scene='extensions'] .extensions-icon {
+  --extensions-highlight: #dedfe1;
+
+  background: var(--extensions-highlight);
+  box-shadow: 0 0 0 7px var(--extensions-highlight);
+}
+
+.browser.preview .extensions-icon {
+  --extensions-highlight: color-mix(
+    in srgb,
+    #dedfe1 calc(var(--cover-opacity) * 100%),
+    transparent
+  );
+}
+
+.browser.preview .extensions-menu,
+.browser.preview.closing .cursor {
+  opacity: var(--cover-opacity);
+}
+
+.extension-name.pointed {
+  background: #ececee;
+}
+
+.settings .danger-btn.pointed {
+  background: var(--danger-dark);
+}
+
+@media (max-width: 460px) {
+  .extensions-menu {
+    right: 6px;
+    width: min(368px, 100% - 12px);
+  }
+
+  .menu-access {
+    padding-bottom: 16px;
+  }
+}
+
+@media (max-width: 460px) and (min-height: 440px) {
+  .menu-access {
+    gap: 14px;
+    padding-bottom: 34px;
+  }
+}
+
+.browser[data-scene='settings'] .extensions-menu,
+.browser[data-scene='complete'] .settings {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .browser:not(.measuring, .preview, .inspecting) .extensions-menu:not([hidden]) {
+    animation: reveal-menu 420ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  .browser:not(.measuring, .inspecting) .settings:not([hidden]) .page-shell,
+  .browser:not(.measuring, .inspecting) .modal-overlay:not([hidden]) .modal,
+  .browser:not(.measuring, .inspecting) .complete:not([hidden]) h2 {
+    animation: reveal-content 560ms cubic-bezier(0.25, 0.7, 0.3, 1) both;
+  }
+
+  .browser:not(.measuring, .inspecting) .complete:not([hidden]) .bookmarks-restored {
+    animation-delay: 120ms;
+  }
+
+  .browser:not(.measuring, .inspecting) .settings:not([hidden]),
+  .browser:not(.measuring, .inspecting) .modal-overlay:not([hidden]) {
+    animation: fade-in 500ms ease-in-out both;
+  }
+
+  .browser:not(.measuring, .inspecting)[data-scene='settings'] .extensions-menu,
+  .browser:not(.measuring, .inspecting)[data-scene='complete'] .settings {
+    animation: fade-away 460ms ease-in-out both;
+  }
+
+  .demo:has(.html-demo-toggle[data-state='play']) .browser * {
+    animation-play-state: paused;
+  }
+
+  @keyframes reveal-menu {
+    from {
+      opacity: 0;
+      translate: 0 -5px;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-away {
+    from {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  @keyframes reveal-content {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+}
+
+.settings {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform: translateZ(0);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.settings .page-shell {
+  width: min(100% - 20px, 630px);
+  padding: 14px 0;
+}
+
+.settings .page-header {
+  margin-bottom: 12px;
+}
+
+.settings .settings-section {
+  padding: 12px;
+}
+
+.settings .modal-overlay {
+  padding: 8px;
+}
+
+.settings .modal {
+  gap: 8px;
+  padding: 14px;
+}
+
+.settings .modal-actions {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 320px) {
+  .settings .brand-mark,
+  .settings .brand-mark img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .settings .header-copy h1 {
+    font-size: 18px;
+  }
+
+  .settings .section-copy p,
+  .settings .modal-description {
+    font-size: 13px;
+  }
+
+  .settings .settings-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings .section-action-btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .settings .modal {
+    gap: 6px;
+    padding: 10px;
+  }
+
+  .settings .modal-title {
+    font-size: 16px;
+  }
+}
+
+.complete {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  padding: 12px;
+  align-content: center;
+  place-items: center;
+  gap: 8px;
+  opacity: var(--complete-opacity, 1);
+  color: var(--primary);
+  text-align: center;
+}
+
+.complete h2 {
+  font-size: 20px;
+}
+
+.complete .bookmarks-restored {
+  color: #177345;
+  font-size: 18px;
+}
+
+.browser [hidden] {
+  display: none;
+}
+
+.cursor,
+.click-pulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cursor {
+  filter: drop-shadow(0 1px 2px #0004);
+  transform-origin: 10px 1px;
+  translate: -10px -1px;
+}
+
+.browser.preview .cursor {
+  translate: -10px var(--cover-cursor-offset);
+}
+
+.click-pulse {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid #20212480;
+  border-radius: 50%;
+  background: #20212414;
+  box-shadow:
+    0 0 0 1px #fffd,
+    inset 0 0 0 1px #fff9;
+  translate: -50% -50%;
+}
+
+.html-demo-toggle {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.html-demo-toggle:focus-visible {
+  outline: 3px solid #474747;
+  outline-offset: -3px;
+}
+
+.html-demo-play-badge {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 5px 16px #0f37504d;
+  /* Keeps the badge above the extension name in the preview popup. */
+  translate: 0 -32px;
+}
+
+.html-demo-play-badge svg {
+  filter: drop-shadow(0 1px 3px #102f4bb3);
+}
+
+.html-demo-toggle:hover .html-demo-play-badge,
+.html-demo-toggle:focus-visible .html-demo-play-badge {
+  scale: 1.12;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .html-demo-play-badge {
+    transition: scale 160ms ease;
+  }
+}
+
+.html-demo-play-icon,
+.html-demo-replay-icon {
+  width: 52%;
+}
+
+.html-demo-play-icon {
+  fill: currentColor;
+}
+
+@media (max-width: 460px) {
+  .html-demo-play-badge {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+.html-demo-replay-icon,
+.html-demo-toggle[data-state='replay'] .html-demo-play-icon {
+  display: none;
+}
+
+.browser.preview ~ .html-demo-toggle[data-state='pause'] .html-demo-play-badge {
+  opacity: var(--cover-opacity);
+}
+
+.browser:not(.preview) ~ .html-demo-toggle[data-state='pause'] .html-demo-play-badge,
+.demo:has(.browser.inspecting) .html-demo-play-badge {
+  visibility: hidden;
+}
+
+.html-demo-toggle[data-state='replay'] .html-demo-replay-icon,
+.browser.closing ~ .html-demo-toggle[data-state='pause'] .html-demo-replay-icon {
+  display: block;
+}
+
+.browser.closing ~ .html-demo-toggle[data-state='pause'] .html-demo-play-icon {
+  display: none;
+}
+
+.demo .timeline {
+  --timeline-inset: calc(var(--frame-inset) + var(--frame-radius));
+  --timeline-accent: var(--primary);
+  --timeline-remaining: var(--border);
+
+  position: absolute;
+  inset: auto var(--timeline-inset) var(--frame-inset);
+  width: calc(100% - 2 * var(--timeline-inset));
+  transform: translateY(calc(50% - 6px));
+}
+
+.demo .timeline::-webkit-slider-thumb {
+  opacity: 0;
+}
+
+.demo .timeline::-moz-range-thumb {
+  opacity: 0;
+}
+
+.demo .timeline:focus-visible {
+  outline-color: var(--primary);
+  outline-offset: -2px;
+}
+
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 320px) {
+  .toolbar {
+    gap: 6px;
+    padding: 0 8px;
+  }
+
+  .address {
+    gap: 4px;
+    padding: 0 5px;
+  }
+}

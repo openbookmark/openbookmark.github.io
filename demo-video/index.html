@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Bookmarks New Tab Demo</title>
+    <link rel="stylesheet" href="demo.css" />
+    <link rel="stylesheet" href="video-timeline.css" />
+    <script type="application/json" id="demo-locales">{"defaultLocale":"en","locales":{"en":{"languageTag":"en","bookmarkClick":"When you click a bookmark","replacesPage":"It replaces your current page","unsavedWork":"You could lose unsaved work","installed":"Extension installed","opensInNewTab":"Every bookmark opens in a new tab","leftClick":"With just a left-click","pagesStaySafe":"All your pages stay safe","closingMessage":"Browse naturally without losing your work.","closingTitle":"Open bookmarks in a new tab","interlude":"Here's the fix.","playerTitle":"Bookmarks New Tab demo","play":"Play demo","pause":"Pause demo","replay":"Replay demo","mute":"Mute demo","unmute":"Unmute demo","seek":"Seek through demo","timelinePosition":"{elapsed} of {total}","activeTab":"{site} is active.","newChat":"New chat","tabSearch":"Search tabs","closeTab":"Close tab","newTab":"New tab","back":"Back","forward":"Forward","reload":"Reload","siteInfo":"Site information","bookmarkPage":"Bookmark this page","browserMenu":"Browser menu","minimize":"Minimize","maximize":"Maximize","closeWindow":"Close window","extension":"Bookmarks New Tab extension","search":"Search","attachFile":"Attach a file","sendMessage":"Send message","sites":{"google":{"title":"Google","url":"google.com","icon":"google.png"},"chat":{"title":"ChatGPT","url":"chatgpt.com","icon":"chatgpt.png"},"wiki":{"title":"Wikipedia","url":"en.wikipedia.org","icon":"wikipedia.ico"},"shop":{"title":"Amazon","url":"amazon.com","icon":"amazon.ico"}}},"ja":{"languageTag":"ja","bookmarkClick":"ブックマークをクリックすると","replacesPage":"今のページが置き換わります","unsavedWork":"保存していない作業が失われることも","installed":"拡張機能をインストールしました","opensInNewTab":"ブックマークが新しいタブで開きます","leftClick":"左クリックするだけ","pagesStaySafe":"ページはすべて安全なまま","closingMessage":"作業を残したまま、いつもどおりに閲覧できます。","closingTitle":"ブックマークを新しいタブで開く","interlude":"解決策はこちら。","playerTitle":"ブックマークを新しいタブで開くデモ","play":"デモを再生","pause":"デモを一時停止","replay":"デモをもう一度再生","mute":"デモをミュート","unmute":"デモのミュートを解除","seek":"デモの再生位置","timelinePosition":"{total} 中 {elapsed}","activeTab":"表示中のタブは「{site}」です。","newChat":"新しいチャット","tabSearch":"タブを検索","closeTab":"タブを閉じる","newTab":"新しいタブ","back":"戻る","forward":"進む","reload":"再読み込み","siteInfo":"サイト情報","bookmarkPage":"このページをブックマークに追加","browserMenu":"ブラウザメニュー","minimize":"最小化","maximize":"最大化","closeWindow":"ウィンドウを閉じる","extension":"ブックマークを新しいタブで開く拡張機能","search":"検索","attachFile":"ファイルを添付","sendMessage":"メッセージを送信","sites":{"google":{"title":"Google","url":"google.com","icon":"google.png"},"chat":{"title":"ChatGPT","url":"chatgpt.com","icon":"chatgpt.png"},"wiki":{"title":"ウィキペディア","url":"ja.wikipedia.org","icon":"wikipedia.ico"},"shop":{"title":"Amazon","url":"amazon.co.jp","icon":"amazon.ico"}}},"zh-hans":{"languageTag":"zh-Hans","bookmarkClick":"点击书签时","replacesPage":"它会替换当前页面","unsavedWork":"未保存的内容可能会丢失","installed":"扩展程序已安装","opensInNewTab":"所有书签都会在新标签页中打开","leftClick":"只需单击鼠标左键","pagesStaySafe":"所有页面都安然无恙","closingMessage":"照常浏览，保留手头的工作。","closingTitle":"在新标签页中打开书签","interlude":"解决办法来了。","playerTitle":"在新标签页中打开书签的演示","play":"播放演示","pause":"暂停演示","replay":"重播演示","mute":"将演示静音","unmute":"取消演示静音","seek":"调整演示播放进度","timelinePosition":"已播放 {elapsed}，共 {total}","activeTab":"当前标签页为「{site}」。","newChat":"新建对话","tabSearch":"搜索标签页","closeTab":"关闭标签页","newTab":"新标签页","back":"后退","forward":"前进","reload":"重新加载","siteInfo":"网站信息","bookmarkPage":"将此页加入书签","browserMenu":"浏览器菜单","minimize":"最小化","maximize":"最大化","closeWindow":"关闭窗口","extension":"在新标签页中打开书签扩展程序","search":"搜索","attachFile":"添加附件","sendMessage":"发送消息","sites":{"google":{"title":"Google","url":"google.com","icon":"google.png"},"chat":{"title":"豆包","url":"www.doubao.com","icon":"doubao.png"},"wiki":{"title":"维基百科","url":"zh.wikipedia.org","icon":"wikipedia.ico"},"shop":{"title":"淘宝","url":"www.taobao.com","icon":"taobao.png"}}}}}</script>
+    <script src="demo.js" defer></script>
+  </head>
+  <body>
+    <main class="player" aria-label="Bookmarks New Tab demo">
+      <div class="viewport">
+        <div class="scene" aria-hidden="true">
+          <div class="browser">
+            <div class="tabs">
+              <span class="tab-search" data-tooltip="tabSearch">⌄</span>
+              <span class="tab" data-tab="0">
+                <span class="favicon"></span><span class="tab-label"></span
+                ><span class="tab-close" data-tooltip="closeTab">×</span>
+              </span>
+              <span class="tab" data-tab="1" hidden>
+                <span class="favicon"></span><span class="tab-label"></span
+                ><span class="tab-close" data-tooltip="closeTab">×</span>
+              </span>
+              <span class="tab" data-tab="2" hidden>
+                <span class="favicon"></span><span class="tab-label"></span
+                ><span class="tab-close" data-tooltip="closeTab">×</span>
+              </span>
+              <span class="tab" data-tab="3" hidden>
+                <span class="favicon"></span><span class="tab-label"></span
+                ><span class="tab-close" data-tooltip="closeTab">×</span>
+              </span>
+              <span class="new-tab" data-tooltip="newTab">+</span>
+              <span class="window-buttons"
+                ><span data-tooltip="minimize">−</span><span data-tooltip="maximize">□</span
+                ><span data-tooltip="closeWindow">×</span></span
+              >
+            </div>
+
+            <div class="toolbar">
+              <svg data-tooltip="back" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7" /></svg>
+              <svg data-tooltip="forward" class="muted" viewBox="0 0 24 24">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+              <svg data-tooltip="reload" viewBox="0 0 24 24">
+                <path d="M20 5v5h-5m5 0a8 8 0 1 0 0 5" />
+              </svg>
+              <div class="address">
+                <svg data-tooltip="siteInfo" viewBox="0 0 24 24">
+                  <path d="M4 8h6m4 0h6M4 16h10m4 0h2" />
+                  <circle cx="12" cy="8" r="2" />
+                  <circle cx="16" cy="16" r="2" />
+                </svg>
+                <span class="url"></span
+                ><span class="address-star" data-tooltip="bookmarkPage">☆</span>
+              </div>
+              <span class="installed-extension" hidden>
+                <img
+                  data-tooltip="extension"
+                  src="/assets/icon.svg"
+                  width="18"
+                  height="18"
+                  alt=""
+                />
+              </span>
+              <span class="menu-dots" data-tooltip="browserMenu">⋮</span>
+            </div>
+
+            <div class="bookmarks">
+              <span class="bookmark" data-target="chat"
+                ><span class="favicon" data-site="chat"></span
+                ><span class="bookmark-label" data-site-title="chat"></span
+              ></span>
+              <span class="bookmark" data-target="wiki"
+                ><span class="favicon" data-site="wiki"></span
+                ><span class="bookmark-label" data-site-title="wiki"></span
+              ></span>
+              <span class="bookmark" data-target="shop"
+                ><span class="favicon" data-site="shop"></span
+                ><span class="bookmark-label" data-site-title="shop"></span
+              ></span>
+            </div>
+
+            <div class="page-area">
+              <div class="webpage chat" data-page="chat" hidden>
+                <div class="chat-sidebar">
+                  <div class="chat-name">
+                    <img class="chat-logo" width="22" height="22" alt="" />
+                    <span data-site-title="chat"></span>
+                  </div>
+                  <div class="new-chat">
+                    <span>＋</span>
+                    <span data-text="newChat"></span>
+                  </div>
+                  <div class="chat-sessions">
+                    <span class="placeholder-line" style="--line-width: 84%"></span>
+                    <span class="placeholder-line" style="--line-width: 67%"></span>
+                    <span class="placeholder-line" style="--line-width: 92%"></span>
+                    <span class="placeholder-line" style="--line-width: 76%"></span>
+                    <span class="placeholder-line" style="--line-width: 58%"></span>
+                  </div>
+                </div>
+                <div class="chat-main">
+                  <div class="chat-conversation">
+                    <div class="chat-bubble chat-bubble-user"></div>
+                    <div class="chat-bubble chat-bubble-reply"></div>
+                    <div class="chat-bubble chat-bubble-user chat-bubble-short"></div>
+                  </div>
+                  <div class="composer">
+                    <div class="composer-actions">
+                      <span class="attach" data-tooltip="attachFile">＋</span
+                      ><span class="send" data-tooltip="sendMessage">↑</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="webpage google" data-page="google">
+                <span class="google-wordmark" data-site-title="google"></span>
+                <div class="placeholder-search" data-tooltip="search"></div>
+              </div>
+
+              <div class="webpage wiki" data-page="wiki" hidden>
+                <div class="page-header">
+                  <span class="page-brand"
+                    ><span class="favicon" data-site="wiki"></span
+                    ><span data-site-title="wiki"></span
+                  ></span>
+                  <span
+                    class="placeholder-search"
+                    data-tooltip="search"
+                    style="--search-width: 240px"
+                  ></span>
+                </div>
+                <div class="wiki-article">
+                  <div class="wiki-copy">
+                    <div class="wiki-section">
+                      <span
+                        class="placeholder-line placeholder-heading"
+                        style="--line-width: 180px"
+                      ></span>
+                    </div>
+                    <div class="placeholder-text">
+                      <span class="placeholder-line" style="--line-width: 94%"></span>
+                      <span class="placeholder-line"></span>
+                      <span class="placeholder-line" style="--line-width: 71%"></span>
+                    </div>
+                    <div class="wiki-section">
+                      <span
+                        class="placeholder-line placeholder-heading"
+                        style="--line-width: 140px"
+                      ></span>
+                    </div>
+                    <div class="placeholder-text">
+                      <span class="placeholder-line" style="--line-width: 89%"></span>
+                      <span class="placeholder-line" style="--line-width: 66%"></span>
+                    </div>
+                  </div>
+                  <figure>
+                    <div class="placeholder-image"></div>
+                    <figcaption class="placeholder-line" style="--line-width: 66%"></figcaption>
+                  </figure>
+                </div>
+              </div>
+
+              <div class="webpage shop" data-page="shop" hidden>
+                <div class="page-header">
+                  <span class="page-brand"
+                    ><span class="favicon" data-site="shop"></span
+                    ><span data-site-title="shop"></span
+                  ></span>
+                  <span
+                    class="placeholder-search"
+                    data-tooltip="search"
+                    style="--search-width: 480px"
+                  ></span>
+                </div>
+                <div class="shop-results">
+                  <span
+                    class="placeholder-line placeholder-heading"
+                    style="--line-width: 200px"
+                  ></span>
+                  <div class="product-grid">
+                    <div class="product-card">
+                      <span class="placeholder-image"></span>
+                      <span class="placeholder-line" style="--line-width: 78%"></span>
+                      <span class="placeholder-line" style="--line-width: 35%"></span>
+                    </div>
+                    <div class="product-card">
+                      <span class="placeholder-image"></span>
+                      <span class="placeholder-line" style="--line-width: 88%"></span>
+                      <span class="placeholder-line" style="--line-width: 40%"></span>
+                    </div>
+                    <div class="product-card">
+                      <span class="placeholder-image"></span>
+                      <span class="placeholder-line" style="--line-width: 68%"></span>
+                      <span class="placeholder-line" style="--line-width: 38%"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ripple" hidden></div>
+          <svg class="cursor" aria-hidden="true" viewBox="0 0 22 29">
+            <path
+              d="M8 14V3a2 2 0 0 1 4 0v8a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v6c0 4-2 6-3 9H8c-1-3-5-7-6-10-1-3 1-4 3-2l3 3z"
+              fill="white"
+              stroke="#202124"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <svg class="caption-arrow" aria-hidden="true" hidden>
+            <path class="caption-arrow-line" pathLength="1"></path>
+            <path class="caption-arrow-tip"></path>
+          </svg>
+          <div class="caption" hidden></div>
+          <div class="opening-card wipe" hidden>
+            <div class="opening-brand">
+              <img src="/assets/icon.svg" width="100" height="100" alt="" />
+              <span data-text="closingTitle"></span>
+            </div>
+          </div>
+          <div class="closing-card wipe" hidden>
+            <div class="closing-copy">
+              <div class="closing-brand">
+                <img src="/assets/icon.svg" width="64" height="64" alt="" />
+                <span data-text="closingTitle"></span>
+              </div>
+              <div class="closing-message" data-text="closingMessage"></div>
+            </div>
+          </div>
+          <div class="interlude wipe" hidden><span data-text="interlude"></span></div>
+        </div>
+        <button type="button" class="overlay-button" aria-label="Play demo">
+          <span class="overlay-badge">
+            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m8 5 12 7-12 7Z" />
+            </svg>
+            <svg class="replay-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 11a8 8 0 1 1 2 6m-2-12v6h6" />
+            </svg>
+          </span>
+        </button>
+        <div class="controls">
+          <button type="button" class="sound-button" aria-label="Mute demo">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4z" />
+              <path class="sound-waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" />
+              <path class="sound-cross" d="m16 9 6 6m0-6-6 6" />
+            </svg>
+          </button>
+          <input
+            class="timeline"
+            type="range"
+            min="0"
+            step="50"
+            value="0"
+            aria-label="Seek through demo"
+          />
+        </div>
+      </div>
+      <audio class="soundtrack" src="calm_curiosity.ogg" preload="none" loop></audio>
+    </main>
+  </body>
+</html>

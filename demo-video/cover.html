@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Bookmarks New Tab Demo Cover</title>
+    <style>
+      body {
+        margin: 0;
+      }
+
+      iframe {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <iframe title="Bookmarks New Tab demo cover"></iframe>
+    <script>
+      window.coverReady = prepareCover();
+
+      async function prepareCover() {
+        const cover = document.querySelector('iframe');
+        const loaded = new Promise((resolve) =>
+          cover.addEventListener('load', resolve, { once: true })
+        );
+        const { searchParams } = new URL(location.href);
+        searchParams.set('render', 'cover');
+        cover.src = `./index.html?${searchParams}`;
+        await loaded;
+
+        const { ready, locale } = cover.contentWindow.demoVideo;
+        await ready;
+        document.documentElement.lang = cover.contentDocument.documentElement.lang;
+        return locale;
+      }
+    </script>
+  </body>
+</html>

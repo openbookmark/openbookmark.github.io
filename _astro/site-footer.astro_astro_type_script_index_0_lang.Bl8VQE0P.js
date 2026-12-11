@@ -1,1 +1,0 @@
-import{t as e}from"./feedback-url.BvhtOQ3b.js";import{r as t}from"./shared.DxKewulZ.js";t(),document.querySelectorAll(`.support-link`).forEach(t=>{t.href=e()});
